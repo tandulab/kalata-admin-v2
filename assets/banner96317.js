@@ -1,0 +1,5 @@
+
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof globalThis?globalThis:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="813119e6-52bd-574e-ac02-a436ee2fdbc0")}catch(e){}}();
+import{I as r,M as s,L as o}from"./index96317.js";class a{static async fetchAll(){return(await r("/admin/banners")).data}static async updateBanner(e){return(await s(`/admin/banners/${e.banner.id}`,e)).data}static async updateCopyPDF(e){return(await s(`/admin/banners/${e.banner.id}/update_pdf`,e)).data}}const i=o({id:"banner",state:()=>({banner:{},banners:[],response_banners:{}}),getters:{allBanners:n=>n.banners,responseBanners:n=>n.response_banners,getTotalBanners:n=>n.response_banners?n.response_banners.total:0,getCurrentBanner:n=>n.banner},actions:{async fetchAll(){await a.fetchAll().then(n=>{this.response_banners=n})},async updateBanner(n){await a.updateBanner(n).then()},async updateCopyPDF(n){await a.updateCopyPDF(n).then()}}});export{i as u};
+
+//# debugId=813119e6-52bd-574e-ac02-a436ee2fdbc0

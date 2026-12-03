@@ -1,0 +1,5 @@
+
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof globalThis?globalThis:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="8390e2e6-3688-5ec9-8a65-ccc667079504")}catch(e){}}();
+import{I as s,L as r}from"./index96317.js";class o{static async fetchAll(){return(await s("/admin/attractions/categories")).data}}const c=r({id:"category",state:()=>({category:{},categories:[],response_categories:{}}),getters:{allCategories:e=>e.categories,responseCategories:e=>e.response_categories,getTotalCategories:e=>e.response_categories?e.response_categories.total:0,getCurrentCategory:e=>e.category},actions:{async fetchAllCategories(){await o.fetchAll().then(e=>{this.response_categories=this.addPrettyCategory(e.categories),this.categories=this.addPrettyCategory(e.categories)})},addPrettyCategory(e){const t=[];return e.forEach(a=>{a=="kalata"&&t.push({label:"Kalatà",value:a}),a=="abbonamento_musei"&&t.push({label:"Abbonamento musei",value:a})}),t}}});export{c as u};
+
+//# debugId=8390e2e6-3688-5ec9-8a65-ccc667079504
